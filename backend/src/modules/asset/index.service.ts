@@ -1,0 +1,68 @@
+import type { Request, Response } from "express";
+import Asset from "../../models/asset.ts";
+import cloudinary from "../../lib/cloudinary.ts";
+
+export async function uploadAsset(req: Request, res: Response) {
+  try {
+    const userId = req.user!.userId;
+    const { name } = req.body;
+    if (!name.trim())
+      return res.status(400).json({ message: "Asset Name is Required" });
+    const checkExist = await Asset.findOne(
+      { name: name, UserId: userId },
+      "_id",
+    );
+    if (checkExist)
+      return res.status(400).json({ message: "This asset is Already Exist" });
+    if (!req.file) return res.status(400).json({ message: "asset is Required" });
+    const uploadResult: any = await new Promise((resolve, reject) => {
+      cloudinary.uploader
+        .upload_stream(
+          { folder: "byteNestassets", resource_type: "auto" },
+          (error, result) => {
+            if (error) return reject(error);
+            resolve(result);
+          },
+        )
+        .end(req.file!.buffer);
+    });
+    const asset = new Asset({
+      UserId: userId,
+      url: uploadResult.secure_url,
+      name,
+      publicid: uploadResult.public_id,
+      type: uploadResult.resource_type,
+    });
+    await asset.save();
+    res.status(201).json({ message: "asset Uploaded Successfully" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}
+
+export async function deleteAsset(req: Request, res: Response) {
+  try {
+    const id = req.params.id;
+    const userId = req.user!.userId;
+    const data = await Asset.findOne({ _id: id, UserId: userId });
+    if (!data) return res.status(400).json({ message: "Asset Not Found" });
+    await cloudinary.uploader.destroy(data.publicid, {
+      resource_type: data.type,
+    });
+    await Asset.deleteOne({ _id: id, UserId: userId });
+    res.status(200).json({ message: "asset Deleted Successfully" });
+  } catch (_) {
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}
+export async function getAssets(req: Request, res: Response) {
+  try {
+    const userId = req.user!.userId;
+    const data = await Asset.find({ UserId: userId }, "name url type");
+    res.status(200).json({ data });
+  } catch (err) {
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+}
+
