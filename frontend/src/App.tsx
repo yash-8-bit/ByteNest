@@ -12,9 +12,7 @@ function App() {
       <Routes>
         <Route index element={<Home />} />
         <Route path="dashboard" element={<Dashboard />} />
-
       </Routes>
-
     </GoogleOAuthProvider>
   )
 }

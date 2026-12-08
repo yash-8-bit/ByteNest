@@ -5,7 +5,7 @@ import cloudinary from "../../lib/cloudinary.ts";
 export async function uploadAsset(req: Request, res: Response) {
   try {
     const userId = req.user!.userId;
-    const { name } = req.body;
+    const { name, extension = "" } = req.body;
     if (!name.trim())
       return res.status(400).json({ message: "Asset Name is Required" });
     const checkExist = await Asset.findOne(
@@ -32,6 +32,7 @@ export async function uploadAsset(req: Request, res: Response) {
       name,
       publicid: uploadResult.public_id,
       type: uploadResult.resource_type,
+      ...( extension ? {extension} : {})
     });
     await asset.save();
     res.status(201).json({ message: "asset Uploaded Successfully" });
@@ -49,6 +50,7 @@ export async function deleteAsset(req: Request, res: Response) {
     if (!data) return res.status(400).json({ message: "Asset Not Found" });
     await cloudinary.uploader.destroy(data.publicid, {
       resource_type: data.type,
+      
     });
     await Asset.deleteOne({ _id: id, UserId: userId });
     res.status(200).json({ message: "asset Deleted Successfully" });
@@ -59,7 +61,7 @@ export async function deleteAsset(req: Request, res: Response) {
 export async function getAssets(req: Request, res: Response) {
   try {
     const userId = req.user!.userId;
-    const data = await Asset.find({ UserId: userId }, "name url type");
+    const data = await Asset.find({ UserId: userId }, "_id name url type extension");
     res.status(200).json({ data });
   } catch (err) {
     res.status(500).json({ message: "Internal Server Error" });
