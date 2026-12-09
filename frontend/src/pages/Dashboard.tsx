@@ -101,7 +101,8 @@ function Dashboard() {
           const file = e.target.files![0];
           setFile(file);
           setFileName(file.name.split(".")[0])
-        }} />
+        }}
+        />
         <input type="checkbox" id="want_encrypt" checked={wantEncrypt}
           onChange={() => {
             setWantEncrypt(!wantEncrypt)

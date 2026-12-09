@@ -39,13 +39,32 @@ export const verifyGoogleToken = async (req: Request, res: Response) => {
       httpOnly: true,
       maxAge: 30 * 24 * 60 * 60 * 1000,
       secure: false,
-    sameSite: "lax"
+      sameSite: "lax"
     });
     res.status(201).json({
       message: "Login successful",
     });
-  } catch(err) {
-   console.log(err)
+  } catch (err) {
+    console.log(err)
+    res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
+export const removeToken = async (req: Request, res: Response) => {
+  try {
+    res.cookie("__token__", "", {
+      httpOnly: true,
+      maxAge: 1,
+      secure: false,
+      sameSite: "lax"
+    });
+    res.status(200).json({
+      message: "Logout successful",
+    });
+  } catch (err) {
+    console.log(err)
     res.status(500).json({
       message: "Internal Server Error",
     });

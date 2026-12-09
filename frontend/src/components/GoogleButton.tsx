@@ -4,7 +4,13 @@ import { apiFunction } from "../util/apiFunction";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-const GoogleButton = () => {
+const GoogleButton = ({
+    size= "medium",
+    text = "continue_with"
+}:{
+    size ?: "small" | "medium" | "large",
+    text ?: "signin" | "signin_with" | "signup_with" | "continue_with"
+}) => {
     const [loading, setLoading] = useState<boolean>(false);
     const handleSuccess = apiFunction(async (credentialResponse: CredentialResponse) => {
         const res = await Api.post("/api/google-auth", {
@@ -27,8 +33,8 @@ const GoogleButton = () => {
                 onSuccess={handleSuccess}
                 theme="outline"
                 shape="rectangular"
-                size="medium"
-                text="continue_with"
+                size={size}
+                text={text}
             />
         </div>
     );
