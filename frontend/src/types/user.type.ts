@@ -4,6 +4,6 @@ export interface UserAuthInterface {
 
 export interface UserInterface {
   name: string;
-  gmail: string;
-  picture: string | null;
+  email: string;
+  picture: string;
 }

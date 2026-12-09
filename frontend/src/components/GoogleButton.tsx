@@ -18,9 +18,9 @@ const GoogleButton = ({
         });
         if (res.status === 201) {
             toast.success("Login Successful");
-            // setTimeout(() => {
-            //     location.reload()
-            // }, 2000);
+            setTimeout(() => {
+                location.reload()
+            }, 1600);
         }
 
     }, setLoading);

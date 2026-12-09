@@ -13,7 +13,7 @@ export async function uploadAsset(req: Request, res: Response) {
       "_id",
     );
     if (checkExist)
-      return res.status(400).json({ message: "This asset is Already Exist" });
+      return res.status(400).json({ message: "This filename already exists" });
     if (!req.file) return res.status(400).json({ message: "asset is Required" });
     const uploadResult: any = await new Promise((resolve, reject) => {
       cloudinary.uploader

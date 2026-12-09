@@ -1,4 +1,5 @@
 import { useAuth } from '../context/AuthContext'
+import  { Account } from './Account';
 import GoogleButton from './GoogleButton'
 import { Link } from 'react-router'
 
@@ -21,7 +22,7 @@ function Navbar() {
                 </Link>
 
                 <div>
-                    {user?.name ? user.name : <GoogleButton text="signin" />}
+                    {user ? <Account  /> : <GoogleButton text="signin" />}
                 </div>
             </div>
         </header>

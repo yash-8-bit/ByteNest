@@ -1,7 +1,9 @@
 import { useState } from "react";
 import GoogleButton from "../components/GoogleButton";
 import Navbar from "../components/Navbar";
-
+import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router";
+import { MoveRight, MoveUpRight } from "lucide-react";
 const FEATURES = [
   {
     tag: "YOUR CHOICE OF UPLOAD",
@@ -50,6 +52,7 @@ const FAQS = [
 ];
 
 export default function Home() {
+  const { user } = useAuth();
   const [uploadMode, setUploadMode] = useState("encrypted");
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
@@ -60,8 +63,6 @@ export default function Home() {
       style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" }}
       className="min-h-screen overflow-x-hidden bg-[#fbfbfd] text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3]"
     >
-
-
       <Navbar />
       <main>
 
@@ -96,7 +97,18 @@ export default function Home() {
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3">
 
-              <GoogleButton size="large" />
+              {user ? <Link
+                to="/dashboard"
+                className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0071e3] px-6 py-2.5 text-[15px] font-medium tracking-tight text-white shadow-sm transition-all duration-200 hover:bg-[#0077ed] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071e3]/50 focus-visible:ring-offset-2"
+              >
+                <span>Dashboard</span>
+                <MoveRight
+                  size={15}
+                  strokeWidth={2.2}
+                  className="transition-transform duration-200 
+                  group-hover:translate-x-0.5 "
+                />
+              </Link> : <GoogleButton size="large" />}
 
               <p className="text-[12px] font-medium text-[#86868b]">
                 Free up to 20 files • Easy upload & download • 24/7 availability
@@ -281,7 +293,7 @@ export default function Home() {
         </section>
       </main>
 
-      
+
     </div>
   );
 }
