@@ -3,7 +3,11 @@ import  { Account } from './Account';
 import GoogleButton from './GoogleButton'
 import { Link } from 'react-router'
 
-function Navbar() {
+function Navbar({
+    showLeftButton = true
+}:{
+    showLeftButton : boolean
+}) {
     const { user } = useAuth();
     return (
         <header
@@ -21,9 +25,9 @@ function Navbar() {
                     </span>
                 </Link>
 
-                <div>
+                {showLeftButton &&<div>
                     {user ? <Account  /> : <GoogleButton text="signin" />}
-                </div>
+                </div>}
             </div>
         </header>
     )

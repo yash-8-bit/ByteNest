@@ -9,12 +9,22 @@ import { AuthProvider } from './context/AuthContext'
 function App() {
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      <Toaster />
+      <Toaster
+        toastOptions={{
+          success: {
+            iconTheme: {
+              primary: 'blue',
+              secondary: "white"
+            }
+          }
+        }}
+      />
       <AuthProvider>
-      <Routes>
-        <Route index element={<Home />} />
-        <Route path="dashboard" element={<Dashboard />} />
-      </Routes>
+        <Routes>
+          <Route index element={<Home />} />
+          <Route path="dashboard" element={<Dashboard />} />
+
+        </Routes>
       </AuthProvider>
     </GoogleOAuthProvider>
   )

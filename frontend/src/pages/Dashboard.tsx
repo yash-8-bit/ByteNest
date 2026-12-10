@@ -38,6 +38,7 @@ function Dashboard() {
   const [uploadFileStatus, setUploadFileStatus] = useState<boolean>(false);
   const [downloadFileStatus, setDownloadFileStatus] = useState<boolean>(false);
 
+
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [showPassword, setShowPassword] = useState(false);
@@ -59,7 +60,7 @@ function Dashboard() {
     if (extension) {
       const decrypted = await decryptFile(await fileData.arrayBuffer(), {
         password,
-        onProgress: ({ phase, progress }) => console.log(`${phase}: ${progress}%`)
+        // onProgress: ({ phase, progress }) => console.log(`${phase}: ${progress}%`)
       });
       const newUrl = URL.createObjectURL(decrypted);
       a.href = newUrl;
@@ -80,12 +81,11 @@ function Dashboard() {
     }
 
   }, setDownloadFileStatus)
-  const deleteFile = apiFunction(async (id: string) => {
-    const res = await Api.delete(`/api/asset/${id}`);
-    if (res.status === 200) {
-      toast.success("Delete Success");
-      setAssets(assets.filter((a) => a._id != id));
-    }
+  const deleteFile = apiFunction(async (a: AssetInterface) => {
+    setAssets(assets.filter((a) => a._id != a._id));
+    await Api.delete(`/api/asset/${a._id}`);
+  }, undefined, () => {
+    loadData()
   })
   const uploadFile = apiFunction(async (e: any) => {
     e.preventDefault();
@@ -100,10 +100,10 @@ function Dashboard() {
       let key = password || passwordInputs;
       const encrypted = await encryptFile(file, {
         password: key,
-        onProgress: ({ phase, progress }) => {
-          console.log(`${phase}: ${progress}%`
-          )
-        }
+        // onProgress: ({ phase, progress }) => {
+        //   console.log(`${phase}: ${progress}%`
+        //   )
+        // }
       });
       formData.append("__file__", encrypted);
       formData.append("extension", getFileExtension(file.name));
@@ -224,7 +224,7 @@ function Dashboard() {
                   </button>
 
                   <button
-                    onClick={() => deleteFile(a._id)}
+                    onClick={() => deleteFile(a)}
                     title="Delete file"
                     className="p-2 rounded-full text-[#86868B] hover:text-[#FF3B30] hover:bg-[#FF3B30]/10 transition-colors cursor-pointer"
                   >
@@ -241,7 +241,6 @@ function Dashboard() {
           className="fixed inset-0 z-50 flex items-end sm:items-center
            justify-center 
          p-0 sm:p-4 bg-black/30 backdrop-blur-md animate-fadeIn"
-          onClick={() => setIsModalOpen(false)}
         >
           <div
             className="w-full max-w-md bg-white/95 backdrop-blur-2xl rounded-3xl border border-white/40 shadow-[0_24px_48px_rgba(0,0,0,0.16)] p-6 sm:p-7 relative"
@@ -258,6 +257,7 @@ function Dashboard() {
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
+                disabled={uploadFileStatus}
                 className="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] flex items-center justify-center text-[#86868B] hover:text-[#1D1D1F] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -389,6 +389,7 @@ function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
+                  disabled={uploadFileStatus}
                   className="flex-1 py-2.5 px-4 rounded-full text-sm font-medium bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] transition-colors cursor-pointer"
                 >
                   Cancel

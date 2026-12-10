@@ -17,7 +17,6 @@ export const uploadMulter = (req: Request, res: Response, next: NextFunction) =>
           .status(400)
           .json({ message: "File Size must be less than 5 MB" });
       }
-      console.error(err);
       return res.status(500).json({ message: "Internal Server Error" });
     }
     next();

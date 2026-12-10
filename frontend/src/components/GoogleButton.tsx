@@ -3,14 +3,16 @@ import Api from "../lib/Api";
 import { apiFunction } from "../util/apiFunction";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useAuth } from "../context/AuthContext";
 
 const GoogleButton = ({
-    size= "medium",
+    size = "medium",
     text = "continue_with"
-}:{
-    size ?: "small" | "medium" | "large",
-    text ?: "signin" | "signin_with" | "signup_with" | "continue_with"
+}: {
+    size?: "small" | "medium" | "large",
+    text?: "signin" | "signin_with" | "signup_with" | "continue_with"
 }) => {
+    const { setUser } = useAuth();
     const [loading, setLoading] = useState<boolean>(false);
     const handleSuccess = apiFunction(async (credentialResponse: CredentialResponse) => {
         const res = await Api.post("/api/google-auth", {
@@ -18,9 +20,7 @@ const GoogleButton = ({
         });
         if (res.status === 201) {
             toast.success("Login Successful");
-            setTimeout(() => {
-                location.reload()
-            }, 1600);
+            setUser(res.data.data)
         }
 
     }, setLoading);

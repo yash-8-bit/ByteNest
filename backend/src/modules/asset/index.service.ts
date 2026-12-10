@@ -37,7 +37,6 @@ export async function uploadAsset(req: Request, res: Response) {
     await asset.save();
     res.status(201).json({ message: "asset Uploaded Successfully" });
   } catch (err) {
-    console.error(err);
     res.status(500).json({ message: "Internal Server Error" });
   }
 }

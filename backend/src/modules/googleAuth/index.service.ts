@@ -43,9 +43,13 @@ export const verifyGoogleToken = async (req: Request, res: Response) => {
     });
     res.status(201).json({
       message: "Login successful",
+      data: {
+        name: user.name,
+        email: user.email,
+        picture: user.picture,
+      }
     });
   } catch (err) {
-    console.log(err)
     res.status(500).json({
       message: "Internal Server Error",
     });
@@ -64,7 +68,6 @@ export const removeToken = async (req: Request, res: Response) => {
       message: "Logout successful",
     });
   } catch (err) {
-    console.log(err)
     res.status(500).json({
       message: "Internal Server Error",
     });
