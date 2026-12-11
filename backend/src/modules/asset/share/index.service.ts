@@ -82,7 +82,7 @@ export async function getAssetByToken(req: Request, res: Response) {
                 path: 'assetId',
                 populate: { path: 'UserId', select: '-_id name url type extension' }
             })
-        if (!assetShare) return res.status(404).json({ message: "Asset Share Not Found by Token" });
+        if (!assetShare?.assetId) return res.status(404).json({ message: "Asset Share Not Found by Token" });
         if (IsExpired(assetShare.expiresIn)) return res.status(400).json({ message: "Asset Share Link Expired" });
         res.status(200).json({ data: assetShare });
     } catch (err) {

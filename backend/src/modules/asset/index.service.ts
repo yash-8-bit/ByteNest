@@ -1,8 +1,7 @@
 import type { Request, Response } from "express";
 import Asset from "../../models/asset.ts";
 import cloudinary from "../../lib/cloudinary.ts";
-import AssetShare from "../../models/assetshare.ts";
-import mongoose from "mongoose";
+// import env from "../../config/env.ts";
 
 export async function uploadAsset(req: Request, res: Response) {
   try {
@@ -42,6 +41,33 @@ export async function uploadAsset(req: Request, res: Response) {
     res.status(500).json({ message: "Internal Server Error" });
   }
 }
+
+// export const generateCloudinarySignatureAction = (req: Request, res: Response) => {
+//   try {
+//     const paramsToSign = {
+//       timestamp: Math.floor(new Date().getTime() / 1000),
+//       folder: "byteNest",
+//     };
+//     const signature = cloudinary.utils.api_sign_request(
+//       paramsToSign,
+//       env.CLOUDINARY_API_SECRET,
+//     );
+
+//     res.status(201).json({
+//       data: {
+//         signature: signature,
+//         apiKey: env.CLOUDINARY_API_KEY,
+//         cloudName: env.CLOUDINARY_CLOUD_NAME,
+//         timestamp: paramsToSign.timestamp,
+//         folder: paramsToSign.folder,
+//       }
+//     });
+//   }
+//   catch (err: any) {
+//     res.status(500).json({ message: "Internal Server Error" });
+//   }
+// };
+
 
 export async function deleteAsset(req: Request, res: Response) {
   try {

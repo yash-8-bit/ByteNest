@@ -89,7 +89,7 @@ export default function SharedAsset() {
                                 to="/"
                                 className="w-full h-[46px] rounded-[14px] bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[14.5px] tracking-[-0.01em] flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-[0.985]"
                             >
-                                <span>Try Drop Fest</span>
+                                <span>Try Byte Nest</span>
                                 <ArrowUpRight className="w-4 h-4 stroke-[2]" />
                             </Link>
                         </div>
@@ -195,12 +195,6 @@ export default function SharedAsset() {
                             )}
                         </button>
                     </div>
-
-                    <p className="mt-4 text-center text-[11.5px] text-[#86868B] leading-[1.45] px-2">
-                        {isEncrypted
-                            ? "Encrypted File"
-                            : "Decypted File"}
-                    </p>
                 </main>
             </div>
         </>

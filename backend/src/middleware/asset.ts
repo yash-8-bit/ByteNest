@@ -3,10 +3,11 @@ import type { NextFunction, Request, Response } from "express";
 import Asset from "../models/asset.ts";
 
 const storage = multer.memoryStorage();
+
 const upload = multer({
   storage: storage,
   limits: {
-    fileSize: 1024 * 1024 * 5,
+    fileSize: 1024 * 1024 * 5.5,
   },
 });
 export const uploadMulter = (req: Request, res: Response, next: NextFunction) => {

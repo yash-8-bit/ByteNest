@@ -30,9 +30,11 @@ import {
 } from "lucide-react";
 import { IsExpired, utcToIndian } from '../util/time';
 import { getFileExtension } from '../util/file';
-import { href } from 'react-router';
 
 const PASSWORD_KEY = "_password_1"
+const MAX_ASSET_SIZE = 5520000;
+
+
 
 function Dashboard() {
   const [assets, setAssets] = useState<AssetInterface[]>([]);
@@ -56,8 +58,15 @@ function Dashboard() {
   const [passwordInputs, setPasswordInputs] = useState<string>("");
 
   const [filename, setFileName] = useState<string>("");
+  const closeAll = () => {
+    setModal({ type: "upload", status: false });
+    setFile(null);
+    setFileName("");
+    setWantEncrypt(false);
+  }
   const downloadFile = apiFunction(async (asset: AssetInterface) => {
     const { url, extension, name } = asset;
+
     const fileData = await fetch(url, {
       method: "GET"
     })
@@ -110,7 +119,7 @@ function Dashboard() {
     await Api.delete(`/api/asset/share/${sharedAsset?._id}`);
   })
   const deleteFile = apiFunction(async (a: AssetInterface) => {
-    setAssets(assets.filter((a) => a._id != a._id));
+    setAssets(assets.filter((asset) => asset._id != a._id));
     await Api.delete(`/api/asset/${a._id}`);
   }, undefined, () => {
     loadData()
@@ -121,6 +130,7 @@ function Dashboard() {
       setPassword(passwordInputs);
       localStorage.setItem(PASSWORD_KEY, passwordInputs)
     }
+
     if (!file) return;
     const formData = new FormData();
     formData.append("name", filename);
@@ -142,10 +152,35 @@ function Dashboard() {
     const res = await Api.post("/api/asset", formData);
     if (res.status === 201) {
       toast.success("File Upload Success");
-      setModal({ status: false, type: "upload" });
+      closeAll();
       loadData();
     }
   }, setUploadFileStatus)
+  // const uploadFile = apiFunction(async (e: any) => {
+  //   e.preventDefault();
+  //   if (!password) {
+  //     setPassword(passwordInputs);
+  //     localStorage.setItem(PASSWORD_KEY, passwordInputs)
+  //   }
+  //   if (!file) return;
+  //   const res = await Api.post("/api/asset/generate-key");
+  //   if (res.status === 201) {
+  //     console.log(res.data.data)
+  //     const { signature, timestamp, folder, cloudName, apiKey } =res.data.data;
+  //     const formData = new FormData();
+  //     formData.append('file', file);
+  //     formData.append('api_key', apiKey);
+  //     formData.append('timestamp', `${timestamp}`);
+  //     formData.append('signature', signature);
+  //     formData.append('folder', folder); 
+  //     const uploadRes = await fetch(
+  //       `https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`,
+  //       {
+  //         method: 'POST',
+  //         body: formData,
+  //       })
+  //   }
+  // }, setUploadFileStatus)
   const loadData = apiFunction(async () => {
     const res = await Api.get("/api/asset");
     if (res.status === 200) {
@@ -210,7 +245,7 @@ function Dashboard() {
               encrypt it with end-to-end protection.
             </p>
             <button
-              onClick={() => setModal({ status: false, type: "upload" })}
+              onClick={() => setModal({ status: true, type: "upload" })}
               className="inline-flex items-center gap-2 bg-[#1D1D1F]
                hover:bg-black/80 active:scale-[0.98] text-white 
              text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full transition-all cursor-pointer"
@@ -308,7 +343,7 @@ function Dashboard() {
                 </p>
               </div>
               <button
-                onClick={() => setModal({ status: false, type: "share" })}
+                onClick={() => closeAll()}
                 disabled={uploadFileStatus}
                 className="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] flex items-center justify-center text-[#86868B] hover:text-[#1D1D1F] transition-colors cursor-pointer"
               >
@@ -339,6 +374,10 @@ function Dashboard() {
                         onChange={(e) => {
                           if (e.target.files && e.target.files[0]) {
                             const selectedFile = e.target.files[0];
+                            if (selectedFile.size > MAX_ASSET_SIZE) {
+                              toast.error("Upto 5 MB Allowed")
+                              return;
+                            }
                             setFile(selectedFile);
                             setFileName(selectedFile.name.split(".")[0]);
                           }
@@ -441,7 +480,7 @@ function Dashboard() {
                   <div className="flex items-center gap-3 pt-2">
                     <button
                       type="button"
-                      onClick={() => setModal({ status: false, type: "upload" })}
+                      onClick={() => closeAll()}
                       disabled={uploadFileStatus}
                       className="flex-1 py-2.5 px-4 rounded-full text-sm font-medium bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] transition-colors cursor-pointer"
                     >
@@ -505,8 +544,8 @@ function Dashboard() {
                       type="button"
                       className="shrink-0 p-1.5 text-gray-500 group-hover:text-gray-900 bg-white rounded-lg shadow-xs border border-gray-200/60 transition-colors"
                     >
-                     
-                        <Copy className="w-4 h-4" />
+
+                      <Copy className="w-4 h-4" />
                     </button>
                   </div>
 

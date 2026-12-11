@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router";
 import { MoveRight } from "lucide-react";
+
 const FEATURES = [
   {
     tag: "YOUR CHOICE OF UPLOAD",
@@ -20,11 +21,11 @@ const FEATURES = [
     metric: "Up to 20 Files Free",
   },
   {
-    tag: "ANYTIME ACCESS",
-    title: "Easy to use, available 24/7.",
+    tag: "SHARE CONTROL",
+    title: "Share files safely, revoke or rotate anytime.",
     description:
-      "Upload and download your files whenever you need them day or night with zero complicated steps.",
-    metric: "24/7 Availability",
+      "Share files on your terms and revoke access or rotate shares whenever you want to cut off old links.",
+    metric: "Revoke & Rotate Share",
   },
 ];
 
@@ -46,8 +47,8 @@ const FAQS = [
     a: "You can upload up to 20 files for free on ByteNest.",
   },
   {
-    q: "Can I download my files 24/7?",
-    a: "Yes. ByteNest is designed for 24/7 availability so you can upload and download files anytime.",
+    q: "How do I share a file safely and revoke or rotate a share?",
+    a: "You can share files safely and revoke access or rotate a share anytime so previous share access no longer works.",
   },
 ];
 
@@ -59,7 +60,7 @@ export default function Home() {
   const isEncrypted = uploadMode === "encrypted";
 
   return (
-    <div  className="min-h-screen overflow-x-hidden bg-[#fbfbfd] text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3]"
+    <div className="min-h-screen overflow-x-hidden bg-[#fbfbfd] text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3]"
     >
       <Navbar />
       <main>
@@ -72,11 +73,11 @@ export default function Home() {
             text-[8px] font-semibold text-[#424245] shadow-2xs sm:text-[12px]">
 
               <span className="h-2 w-2 rounded-full bg-[#0071e3]" />
-              <span>Up to 20 Free Files</span>
+              <span>20 Free Files</span>
               <span className="text-[#c7c7cc]">•</span>
-              <span>Encrypted or Normal Upload</span>
+              <span>Encrypted or Standard</span>
               <span className="text-[#c7c7cc]">•</span>
-              <span>24/7 Access</span>
+              <span>Safe Share</span>
             </div>
 
             <h1 className="mt-6 text-[34px] leading-[1.1] font-bold tracking-[-0.035em] text-[#1d1d1f] sm:text-5xl lg:text-[62px]">
@@ -90,7 +91,7 @@ export default function Home() {
             <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed font-normal text-[#6e6e73] sm:text-[18px]">
               Welcome to <strong className="font-semibold text-[#1d1d1f]">ByteNest</strong>.
               Upload up to 20 files for free, choose client-side encryption or
-              normal upload, and download your files easily 24/7.
+              normal upload, and share files safely with revoke and rotate control.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3">
@@ -109,7 +110,7 @@ export default function Home() {
               </Link> : <GoogleButton size="large" />}
 
               <p className="text-[12px] font-medium text-[#86868b]">
-                Free up to 20 files • Easy upload & download • 24/7 availability
+                Free up to 20 files • Safe file sharing • Revoke or rotate shares
               </p>
             </div>
 
@@ -164,7 +165,7 @@ export default function Home() {
                   </>
                 ) : (
                   <>
-                    You selected <strong className="font-semibold text-[#1d1d1f]">Normal Upload</strong> for standard, straightforward file uploading and instant 24/7 downloading.
+                    You selected <strong className="font-semibold text-[#1d1d1f]">Normal Upload</strong> for standard, straightforward file uploading and safe file sharing.
                   </>
                 )}
               </p>
@@ -198,13 +199,13 @@ export default function Home() {
 
                 <div className="rounded-2xl bg-[#f5f5f7] p-4">
                   <div className="text-[11px] font-semibold tracking-wide text-[#6e6e73] uppercase">
-                    Availability
+                    File Sharing
                   </div>
                   <div className="mt-1 text-xl font-bold tracking-[-0.02em] text-[#1d1d1f] sm:text-2xl">
-                    24/7
+                    Revoke & Rotate
                   </div>
                   <div className="mt-1 text-[12px] text-[#6e6e73]">
-                    Easy upload & download anytime
+                    Share safely and rotate access
                   </div>
                 </div>
               </div>
