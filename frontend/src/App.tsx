@@ -5,6 +5,7 @@ import { Route, Routes } from 'react-router'
 import Dashboard from './pages/Dashboard'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider } from './context/AuthContext'
+import SharedAsset from './pages/SharedAsset'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Routes>
           <Route index element={<Home />} />
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="shared/:token"element={<SharedAsset />} />
 
         </Routes>
       </AuthProvider>

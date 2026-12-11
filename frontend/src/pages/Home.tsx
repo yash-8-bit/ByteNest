@@ -3,7 +3,7 @@ import GoogleButton from "../components/GoogleButton";
 import Navbar from "../components/Navbar";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router";
-import { MoveRight, MoveUpRight } from "lucide-react";
+import { MoveRight } from "lucide-react";
 const FEATURES = [
   {
     tag: "YOUR CHOICE OF UPLOAD",
@@ -16,7 +16,7 @@ const FEATURES = [
     tag: "FREE TIER",
     title: "Upload up to 20 files at no cost.",
     description:
-      "Store and download up to 20 files free on DropNest with a clean, straightforward interface.",
+      "Store and download up to 20 files free on ByteNest with a clean, straightforward interface.",
     metric: "Up to 20 Files Free",
   },
   {
@@ -34,7 +34,7 @@ const FAQS = [
     a: "Click the Google sign-in button in the header or hero section to get started right away.",
   },
   {
-    q: "Can I choose between encrypted upload and normal upload on DropNest?",
+    q: "Can I choose between encrypted upload and normal upload on ByteNest?",
     a: "Yes. You can choose whether you want client-side encryption (encrypted on your device before upload) or a normal upload.",
   },
   {
@@ -43,11 +43,11 @@ const FAQS = [
   },
   {
     q: "How many files can I upload for free?",
-    a: "You can upload up to 20 files for free on DropNest.",
+    a: "You can upload up to 20 files for free on ByteNest.",
   },
   {
     q: "Can I download my files 24/7?",
-    a: "Yes. DropNest is designed for 24/7 availability so you can upload and download files anytime.",
+    a: "Yes. ByteNest is designed for 24/7 availability so you can upload and download files anytime.",
   },
 ];
 
@@ -59,9 +59,7 @@ export default function Home() {
   const isEncrypted = uploadMode === "encrypted";
 
   return (
-    <div
-      style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" }}
-      className="min-h-screen overflow-x-hidden bg-[#fbfbfd] text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3]"
+    <div  className="min-h-screen overflow-x-hidden bg-[#fbfbfd] text-[#1d1d1f] antialiased selection:bg-[#0071e3]/15 selection:text-[#0071e3]"
     >
       <Navbar />
       <main>
@@ -90,7 +88,7 @@ export default function Home() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed font-normal text-[#6e6e73] sm:text-[18px]">
-              Welcome to <strong className="font-semibold text-[#1d1d1f]">DropNest</strong>.
+              Welcome to <strong className="font-semibold text-[#1d1d1f]">ByteNest</strong>.
               Upload up to 20 files for free, choose client-side encryption or
               normal upload, and download your files easily 24/7.
             </p>
@@ -180,7 +178,7 @@ export default function Home() {
                     Up to 20 Files
                   </div>
                   <div className="mt-1 text-[12px] text-[#6e6e73]">
-                    Included free on DropNest
+                    Included free on ByteNest
                   </div>
                 </div>
 
@@ -217,7 +215,7 @@ export default function Home() {
         <section id="features" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-[11px] font-bold tracking-[0.07em] text-[#0071e3] uppercase sm:text-[12px]">
-              Why DropNest
+              Why ByteNest
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-[#1d1d1f] sm:text-4xl lg:text-5xl">
               Built for simplicity and control.

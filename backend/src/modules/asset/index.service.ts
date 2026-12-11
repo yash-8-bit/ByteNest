@@ -1,6 +1,8 @@
 import type { Request, Response } from "express";
 import Asset from "../../models/asset.ts";
 import cloudinary from "../../lib/cloudinary.ts";
+import AssetShare from "../../models/assetshare.ts";
+import mongoose from "mongoose";
 
 export async function uploadAsset(req: Request, res: Response) {
   try {
@@ -32,7 +34,7 @@ export async function uploadAsset(req: Request, res: Response) {
       name,
       publicid: uploadResult.public_id,
       type: uploadResult.resource_type,
-      ...( extension ? {extension} : {})
+      ...(extension ? { extension } : {})
     });
     await asset.save();
     res.status(201).json({ message: "asset Uploaded Successfully" });
@@ -46,10 +48,10 @@ export async function deleteAsset(req: Request, res: Response) {
     const id = req.params.id;
     const userId = req.user!.userId;
     const data = await Asset.findOne({ _id: id, UserId: userId });
-    if (!data) return res.status(400).json({ message: "Asset Not Found" });
+    if (!data) return res.status(404).json({ message: "Asset Not Found" });
     await cloudinary.uploader.destroy(data.publicid, {
       resource_type: data.type,
-      
+
     });
     await Asset.deleteOne({ _id: id, UserId: userId });
     res.status(200).json({ message: "asset Deleted Successfully" });

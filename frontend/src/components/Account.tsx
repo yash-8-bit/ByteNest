@@ -29,8 +29,6 @@ export const Account = () => {
             {isOpen && (
                 createPortal(<>
                     <div 
-                    style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" }}
-
                     className="fixed  inset-0 z-50 flex items-center justify-center p-4">
 
                         <div
